@@ -13,6 +13,16 @@ class 窗体(BaseModel):
     条数: int = Field(default=3, ge=1, le=8)
 
 
+class 轨窗体(BaseModel):
+    轨号: str
+
+
+class 半写窗体(BaseModel):
+    轨号: str
+    臂号: str = "臂甲"
+    序: int = 1
+
+
 def _run(fn, *a, **kw):
     c = 连接()
     try:
@@ -51,6 +61,51 @@ def 灌一撮录点(body: 窗体):
 @api.post("/api/开回放")
 def 开回放():
     return _run(教索栈.开回放)
+
+
+@api.post("/api/停书签位")
+def 停书签位():
+    return _run(教索栈.停书签位)
+
+
+@api.post("/api/清签")
+def 清签(body: 轨窗体 | None = None):
+    return _run(教索栈.清书签, body.轨号 if body else None)
+
+
+@api.post("/api/撕签")
+def 撕签(body: 轨窗体):
+    return _run(教索栈.撕书签, body.轨号)
+
+
+@api.post("/api/书签证半写")
+def 书签证半写(body: 半写窗体):
+    return _run(教索栈.半写书签证, body.轨号, body.臂号, body.序)
+
+
+@api.get("/api/读书签证/{gui}")
+def 读书签证(gui: str):
+    return _run(教索栈.读书签证, gui)
+
+
+@api.post("/api/书签对账")
+def 书签对账():
+    return _run(教索栈.书签对账)
+
+
+@api.get("/api/书签徽")
+def 书签徽():
+    return _run(教索栈.书签徽)
+
+
+@api.get("/api/双开样张/{gui}")
+def 双开样张(gui: str):
+    return _run(教索栈.双开样张, gui)
+
+
+@api.get("/api/世代表")
+def 世代表():
+    return _run(教索栈.世代表)
 
 
 @api.post("/api/扳急停")

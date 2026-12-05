@@ -80,6 +80,31 @@ button {
 }
 button:hover { border-color: var(--accent); }
 button.warn { background: var(--estop); color: #fff; border-color: var(--estop); }
+button.go { background: var(--ok); color: #fff; border-color: var(--ok); }
+button.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.fault { background: #b4661f; color: #fff; border-color: #b4661f; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #dde4ea;
+  color: var(--muted);
+}
+.tag.占 { background: rgba(217, 74, 43, 0.14); color: var(--estop); }
+.tag.撕 { background: rgba(180, 102, 31, 0.16); color: #b4661f; }
+.tag.撤 { background: rgba(27, 122, 74, 0.14); color: var(--ok); }
+.查行 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.查行 input {
+  flex: 1 1 240px;
+  border: 1px solid rgba(47, 93, 140, 0.35);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 600 13px Manrope, sans-serif;
+}
+h3 { margin: 18px 0 8px; font-family: Sora, sans-serif; font-size: 15px; }
 .hint { color: var(--muted); font-size: 13px; }
 .ok { color: var(--ok); font-weight: 700; }
 .bad { color: var(--estop); font-weight: 700; }
